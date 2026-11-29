@@ -436,6 +436,7 @@ class StrmGen(_PluginBase):
         error_text = stats.get("error") or ""
         failed = len(errors) + (1 if error_text else 0)
         text = (
+            f"🕐 时间：{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n"
             f"📄 生成STRM文件 {created} 个\n"
             f"⏭️ 跳过已存在 {skipped} 个\n"
             f"🧹 删除失效 {deleted} 个\n"
@@ -447,7 +448,7 @@ class StrmGen(_PluginBase):
         try:
             self.post_message(
                 mtype=MessageType.Plugin,
-                title=f"✅【Strm Media插件】扫描生成 STRM 文件完成",
+                title=f"✅【Strm Media插件】扫描文件完成",
                 text=text,
             )
         except Exception as e:
